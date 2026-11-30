@@ -151,10 +151,11 @@ export function MyBellTodoList() {
                       </form>
                     ) : (
                       <>
-                        <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-3">
+                        <div className="flex min-w-0 flex-1 items-center gap-2.5 py-3">
                           <span className="relative flex size-4 shrink-0 items-center justify-center">
                             <input
                               type="checkbox"
+                              aria-label={todo.title}
                               className="peer size-full cursor-pointer appearance-none rounded border border-slate-300 bg-white checked:border-teal-600 checked:bg-teal-600 focus-visible:outline-teal-400"
                               checked={todo.completed}
                               onChange={() => toggleTodo(todo.id)}
@@ -162,7 +163,7 @@ export function MyBellTodoList() {
                             <Check aria-hidden="true" strokeWidth={3} className="pointer-events-none absolute size-3 text-white opacity-0 peer-checked:opacity-100" />
                           </span>
                           <span className={cn("min-w-0 break-words", todo.completed && "line-through")}>{todo.title}</span>
-                        </label>
+                        </div>
                         <div className="flex shrink-0 items-center gap-0.5 transition-opacity [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
                           <button
                             type="button"
