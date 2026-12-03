@@ -90,9 +90,9 @@ function NoticeItem({ id, content, author, createdAt }: NoticeItemProps) {
               title={part.value}
               target="_blank"
               rel="noopener noreferrer"
-              className="break-all decoration-current/40 underline-offset-2 hover:decoration-current"
+              className="break-all underline decoration-current/40 underline-offset-2 hover:decoration-current"
             >
-             🔗 링크 이동하기
+              {part.value}
             </a>
           ) : (
             <span key={index}>{part.value}</span>
