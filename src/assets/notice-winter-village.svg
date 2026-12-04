@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .win { animation: win-glow 2.6s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+      .halo { animation: halo-glow 2.6s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+      .spark { animation: spark 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .spark-b { animation-delay: -.8s; }
+      .spark-c { animation-delay: -1.6s; }
+      .bulb { animation: spark 1.8s ease-in-out infinite; animation-delay: var(--d, 0s); transform-box: fill-box; transform-origin: center; }
+      @keyframes win-glow { from { fill: #ffcf5c; } to { fill: #fff6c8; } }
+      @keyframes halo-glow { from { opacity: .35; } to { opacity: 1; } }
+      @keyframes spark { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.1); } }
+    }
+  </style>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#ffe7a3" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffd46b" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Snow-roofed Nordic cottage; origin is the bottom-left corner of the wall. -->
+    <g id="house">
+      <rect y="-26" width="34" height="26" fill="currentColor"/>
+      <path d="M-5-24 17-50l22 26Z" fill="#8c4b46"/>
+      <path d="M5-38 17-51.5 29-38q-3 3-6 .5-3 3-6 0-3 3-6 0-3 2.5-6-.5Z" fill="#fffdf8"/>
+      <path d="M-5-24h44" stroke="#fffdf8" stroke-width="3" stroke-linecap="round"/>
+      <g class="halo">
+        <circle cx="9" cy="-15" r="9" fill="url(#halo)"/>
+        <circle cx="25" cy="-15" r="9" fill="url(#halo)"/>
+        <circle cx="17" cy="-32" r="6.5" fill="url(#halo)"/>
+      </g>
+      <rect class="win" x="5" y="-20" width="8" height="10" rx="1.5" fill="#ffd86e"/>
+      <rect class="win" x="21" y="-20" width="8" height="10" rx="1.5" fill="#ffd86e"/>
+      <circle class="win" cx="17" cy="-32" r="3" fill="#ffd86e"/>
+      <path d="M9-20v10m-4-5h8m12-5v10m-4-5h8" stroke="#fff6e6" stroke-width="1"/>
+      <g fill="#fffdf8"><rect x="4" y="-10.5" width="10" height="1.8" rx=".9"/><rect x="20" y="-10.5" width="10" height="1.8" rx=".9"/></g>
+      <path d="M13.5 0v-8a3.5 3.5 0 0 1 7 0v8Z" fill="#6b4436"/>
+    </g>
+
+    <!-- Copper-green spired chapel. -->
+    <g id="chapel">
+      <rect y="-40" width="14" height="40" fill="#f6ecd9"/>
+      <rect x="14" y="-22" width="20" height="22" fill="#f6ecd9"/>
+      <path d="M12-20 24-33l12 13Z" fill="#8c4b46"/>
+      <path d="M12-20h24" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M-2-40 7-62l9 22Z" fill="#4f9479"/>
+      <path d="M2.6-51 7-62l4.4 11q-2.2 1.6-4.4-.4-2.2 2-4.4.4Z" fill="#fffdf8"/>
+      <path d="M-2-40h18" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round"/>
+      <circle class="halo" cx="7" cy="-28" r="7" fill="url(#halo)"/>
+      <path class="win" d="M4-23v-6a3 3 0 0 1 6 0v6Z" fill="#ffd86e"/>
+      <circle class="halo" cx="24" cy="-11" r="7" fill="url(#halo)"/>
+      <path class="win" d="M21-6v-6a3 3 0 0 1 6 0v6Z" fill="#ffd86e"/>
+      <path d="m7-70 1.2 3 3 1.2-3 1.2L7-61.6l-1.2-3-3-1.2 3-1.2Z" fill="#ffd36b"/>
+    </g>
+
+    <g id="fir" stroke-linejoin="round" stroke-width="4">
+      <path d="M0-30 8-18H-8Z" fill="#7fbd9b" stroke="#7fbd9b"/>
+      <path d="M0-21 11-6h-22Z" fill="#6aae8b" stroke="#6aae8b"/>
+      <path d="M0-11 14 5h-28Z" fill="#5a9f7d" stroke="#5a9f7d"/>
+      <path d="M-3.5-25q3.5-3.5 7 0M-6-15q6-3.5 12 0M-9-3q9-4.5 18 0" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="-2" y="6" width="4" height="5" rx="1.2" fill="#b98c6c" stroke="none"/>
+    </g>
+  </defs>
+
+  <g fill="#ffd36b">
+    <path class="spark" d="m30 22 1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2Z"/>
+    <path class="spark spark-b" d="m292 20 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z"/>
+    <path class="spark spark-c" d="m250 44 .9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9Z"/>
+    <path class="spark spark-b" d="m18 56 .8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/>
+    <path class="spark spark-c" d="m118 30 .8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/>
+  </g>
+
+  <path d="M0 98c50-18 110-14 160-10s110-8 160 4v28H0Z" fill="#e4efe8"/>
+
+  <use href="#fir" transform="translate(52 96) scale(.8)"/>
+  <use href="#fir" transform="translate(272 96) scale(.85)"/>
+
+  <path d="M146 54h5v10h-5Z" fill="#8c4b46"/>
+  <rect x="145" y="52.5" width="7" height="2.4" rx="1.2" fill="#fffdf8"/>
+  <path d="M148.5 50q-4-4.5 0-9t0-9" stroke="#e7ebe8" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M88 56h5v10h-5Z" fill="#8c4b46"/>
+  <rect x="87" y="54.5" width="7" height="2.4" rx="1.2" fill="#fffdf8"/>
+  <path d="M90.5 52q-3.5-4 0-8t0-8" stroke="#e7ebe8" stroke-width="2" stroke-linecap="round"/>
+
+  <use href="#house" transform="translate(62 94) scale(.82)" color="#eba79d" style="--d:-.4s"/>
+  <use href="#house" transform="translate(106 94) scale(.82)" color="#bcdccb" style="--d:-1.9s"/>
+  <use href="#chapel" transform="translate(150 94) scale(.95)" style="--d:-1.1s"/>
+  <use href="#house" transform="translate(228 94) scale(.82)" color="#ecc77f" style="--d:-2.3s"/>
+
+  <use href="#house" transform="translate(84 104)" color="#d4585d" style="--d:-1.4s"/>
+  <use href="#house" transform="translate(120 104) scale(1.08)" color="#efb653" style="--d:-.2s"/>
+  <use href="#house" transform="translate(160 104)" color="#f3e3c3" style="--d:-2s"/>
+  <use href="#house" transform="translate(198 104) scale(.92)" color="#72b6a8" style="--d:-.9s"/>
+
+  <!-- Fairy lights strung under the front eaves. -->
+  <path d="M82 80q11 5 22 0t24-1 24 0 24 1 24 1 26 2" stroke="#a98c6d" stroke-width=".8"/>
+  <g>
+    <circle class="bulb" cx="93" cy="82.4" r="1.6" fill="#ff6b7d" style="--d:-.2s"/>
+    <circle class="bulb" cx="116" cy="81.8" r="1.6" fill="#ffd36b" style="--d:-.9s"/>
+    <circle class="bulb" cx="140" cy="81.4" r="1.6" fill="#6fd0a6" style="--d:-1.4s"/>
+    <circle class="bulb" cx="164" cy="81.6" r="1.6" fill="#ff6b7d" style="--d:-.5s"/>
+    <circle class="bulb" cx="188" cy="82.2" r="1.6" fill="#ffd36b" style="--d:-1.1s"/>
+    <circle class="bulb" cx="213" cy="83.4" r="1.6" fill="#6fd0a6" style="--d:-1.6s"/>
+  </g>
+
+  <use href="#fir" transform="translate(36 108)"/>
+  <use href="#fir" transform="translate(288 108) scale(1.05)"/>
+  <use href="#fir" transform="translate(242 110) scale(.7)"/>
+
+  <path d="M0 108c60-10 120-8 170-4s100-6 150 2v14H0Z" fill="#fffdf8"/>
+  <path d="M0 108c60-10 120-8 170-4s100-6 150 2" stroke="#dbe8e0" stroke-width="1.2"/>
+</svg>

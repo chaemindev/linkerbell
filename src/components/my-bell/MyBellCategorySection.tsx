@@ -255,7 +255,7 @@ export function MyBellCategorySection({
           </button>
         ) : null}
 
-        <span className={cn("h-2.5 w-2.5 shrink-0 rounded-full", dot)} />
+        <span aria-hidden="true" className={cn("my-bell-category-marker h-2.5 w-2.5 shrink-0 rounded-full", dot)} />
 
         {renameOpen ? (
           /* 인라인 카테고리명 수정 */

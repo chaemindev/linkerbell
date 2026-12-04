@@ -112,7 +112,7 @@ export function TeamLinkSearch() {
         <div ref={containerRef} className="relative w-full">
           {/* overflow-hidden은 펼침 클립용으로만 한 줄에 적용. 여기 두면 드롭다운이 잘려 검색이 안 되는 것처럼 보임 */}
           <div
-            className="group w-full rounded-full border border-input bg-background shadow-sm focus-within:border-pink-200"
+            className="sidebar-search group w-full rounded-full border border-input bg-background shadow-sm focus-within:border-pink-200"
           >
             <div className="flex h-8 w-full">
               <button

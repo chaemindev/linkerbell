@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -16 112 44" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .bob { animation: bob .6s ease-in-out infinite alternate; }
+      @keyframes bob { to { transform: translateY(-3px); } }
+    }
+  </style>
+  <defs>
+    <radialGradient id="nose-glow">
+      <stop stop-color="#ff7a86" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Leaping reindeer facing right; origin is the body centre. -->
+    <g id="deer" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m-6 2-6 5h-4m7-4-5 6m15-7 7 3 3-2m-6-1 5 6" stroke="#9c6b47" stroke-width="2"/>
+      <path d="m-9-1-3-2" stroke="#f4e6d2" stroke-width="2.6"/>
+      <ellipse rx="9" ry="4.6" fill="#c08a5e"/>
+      <path d="m5-2 4-8 5 1-3 8Z" fill="#c08a5e"/>
+      <ellipse cx="13" cy="-10" rx="5" ry="3.3" fill="#cc9d72"/>
+      <path d="m11-13-2-6m1 3-3-1m6 3 1-6m0 3 3-2" stroke="#8a5d40" stroke-width="1.4"/>
+      <circle cx="14" cy="-11" r=".75" fill="#4a3a33"/>
+      <circle cx="18" cy="-9.5" r="1.3" fill="#5a3b2c"/>
+      <path d="m6-4 4 2" stroke="#d94a5f" stroke-width="2"/>
+      <circle cx="9" cy="-1.6" r="1.1" fill="#ffd36b"/>
+    </g>
+  </defs>
+
+  <g class="bob" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M33 8q17 4 33-5m0 0q12-3 24-4" stroke="#c98b4f" stroke-width="1"/>
+    <use href="#deer" transform="translate(60 6)"/>
+    <use href="#deer" transform="translate(84 2)"/>
+    <circle cx="102" cy="-7.5" r="5" fill="url(#nose-glow)"/>
+    <circle cx="102" cy="-7.5" r="1.9" fill="#ff4d5e"/>
+
+    <path d="M0 24h32q8 0 9-6M8 19v5m18-5v5" stroke="#e2b04f" stroke-width="1.8"/>
+    <circle cx="6" cy="5" r="5.5" fill="#b78a5e"/>
+    <path d="M14 10q0-9 7-9t7 9Z" fill="#e2485c"/>
+    <path d="m26 6 6 2" stroke="#e2485c" stroke-width="3"/>
+    <circle cx="33" cy="8" r="1.7" fill="#3f6b55"/>
+    <circle cx="21" cy="-3" r="4.6" fill="#f6c9a8"/>
+    <path d="M16.5-2q0 7 5 7t5-6l-3 1.5h-4Z" fill="#fffaf2"/>
+    <path d="M16.5-4q0-7 6-7.5 4 0 6 4l2 4-3-1Z" fill="#e2485c"/>
+    <rect x="16" y="-5.6" width="11" height="2.6" rx="1.3" fill="#fffaf2"/>
+    <circle cx="31" cy="-3.2" r="1.8" fill="#fffaf2"/>
+    <circle cx="23" cy="-3.2" r=".75" fill="#4a3a33"/>
+    <path d="M0 8q1 11 11 11h20q8 0 10-9l-5-1q-1 5-6 5H12q-6 0-8-7Z" fill="#d94a5f"/>
+    <path d="M4 12q2 3 7 3h20" stroke="#f3c55e" stroke-width="1.2"/>
+    <path d="M0 8q-3-6 2-8" stroke="#d94a5f" stroke-width="3"/>
+  </g>
+</svg>

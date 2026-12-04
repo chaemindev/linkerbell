@@ -138,7 +138,7 @@ export default function MyBell() {
           onAddCategory={addCategory}
         />
 
-        <main className="flex-1 overflow-y-auto p-6">
+        <main className="mybell-main flex-1 overflow-y-auto p-6">
           <DndContext
             sensors={sensors}
             collisionDetection={nestedSortableCollisionDetection}

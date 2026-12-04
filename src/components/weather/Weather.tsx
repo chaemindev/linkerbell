@@ -1,3 +1,5 @@
+import { Snowflake } from "lucide-react"
+import { isChristmasThemeActive } from "@/lib/christmasTheme"
 import { readWeatherResponse, type HourlyForecast } from "@/lib/weatherResponse"
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 
@@ -182,18 +184,18 @@ export function WeatherWidget({ sidebar = false }: { sidebar?: boolean }) {
   const info = weather ? describeWeather(weather.code, weather.day) : null
   const upcoming = (weather?.hourly ?? []).filter((hour) => Date.parse(hour.time) > now.getTime())
   return (
-    <details ref={detailsRef} className={`weather-widget relative shrink-0 ${sidebar ? "w-full" : ""} ${info?.effect === "rain" ? "weather-widget-rain" : ""}`}>
+    <details ref={detailsRef} className={`weather-widget relative shrink-0 ${sidebar ? "weather-sidebar w-full" : ""} ${info?.effect === "rain" ? "weather-widget-rain" : ""}`}>
       <summary className={sidebar
-        ? "flex w-full cursor-pointer list-none flex-wrap items-center gap-x-2 gap-y-2 rounded-xl bg-pink-50 p-2.5 text-xs text-stone-500 outline-none focus-visible:ring-2 focus-visible:ring-pink-200"
+        ? "grid w-full cursor-pointer list-none grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-3 rounded-xl bg-pink-50 p-3 text-xs text-stone-500 outline-none focus-visible:ring-2 focus-visible:ring-pink-200"
         : "flex cursor-pointer list-none items-center gap-0.5 rounded-xl px-3 py-3 text-xs text-stone-500 outline-none transition-colors bg-pink-50 focus-visible:ring-2 focus-visible:ring-pink-200 sm:gap-3"} aria-label={`${date} ${weekday}, ${locationLabel} ${info?.label ?? "날씨"} ${weather ? `${Math.round(weather.temperature)}도` : error ? "조회 실패" : "불러오는 중"}. 날씨 상세 열기`}>
-        <span className={sidebar ? "flex w-full flex-row items-center justify-between gap-2" : "flex flex-col gap-0.5"}><span className="font-medium tracking-wide">☘️ {date}<span className={sidebar ? "ml-1" : "ml-1 hidden sm:inline"}>{weekday}</span></span><select
+        <span className={sidebar ? "weather-date-row col-span-3 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-1" : "flex flex-col gap-0.5"}><span className={sidebar ? "inline-flex min-w-0 items-center gap-1 whitespace-nowrap text-[11px] font-medium" : "font-medium tracking-wide"}><span aria-hidden="true" className="weather-date-marker">{isChristmasThemeActive() ? "🎄" : "☘️"}</span> {date}<span className={sidebar ? "ml-1" : "ml-1 hidden sm:inline"}>{weekday}</span></span><select
           aria-label="날씨 지역 설정"
           value={region}
           style={{ width: `calc(${(region || locationLabel).length}em + 1.5rem)` }}
           onClick={(event) => event.stopPropagation()}
           onKeyDown={(event) => event.stopPropagation()}
           onChange={(event) => setRegion(event.target.value)}
-          className="max-w-24 cursor-pointer rounded border-0 bg-transparent text-xs text-stone-600 outline-none focus-visible:ring-2 focus-visible:ring-pink-200"
+          className={`${sidebar ? "max-w-18" : "max-w-24"} cursor-pointer rounded border-0 bg-transparent text-xs text-stone-600 outline-none focus-visible:ring-2 focus-visible:ring-pink-200`}
         >
           <option value="">{region ? "현재 위치 (자동)" : locationLabel}</option>
           {WEATHER_REGIONS.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
@@ -202,7 +204,7 @@ export function WeatherWidget({ sidebar = false }: { sidebar?: boolean }) {
         {sidebar && <span className="min-w-0 flex-1 font-medium text-stone-600">{info?.label ?? (error ? "조회 실패" : "불러오는 중")}</span>}
         <span className={sidebar ? "text-lg font-semibold tabular-nums text-stone-700" : "min-w-6 font-medium tabular-nums"}>{weather ? `${Math.round(weather.temperature)}°` : "—"}</span>
       </summary>
-      <div className="absolute left-0 top-[calc(100%+0.75rem)] z-50 w-[360px] max-w-[calc(100vw-2rem)] rounded-2xl border border-pink-100 bg-white p-4 shadow-lg">
+      <div className="weather-popover absolute left-0 top-[calc(100%+0.75rem)] z-50 w-[360px] max-w-[calc(100vw-2rem)] rounded-2xl border border-pink-100 bg-white p-4 shadow-lg">
         <div className="mb-4 flex items-center justify-between gap-2">
           <p className="text-sm font-semibold text-stone-700">시간별 예보</p>
           <span className="text-[10px] text-stone-400">{locationLabel} · 한국 시간</span>
@@ -234,9 +236,9 @@ export function WeatherWidget({ sidebar = false }: { sidebar?: boolean }) {
   )
 }
 
-export function WeatherBackground() {
+export function WeatherBackground({ christmas = false }: { christmas?: boolean }) {
   const { weather } = useContext(WeatherContext)
-  const effect = weather ? describeWeather(weather.code, weather.day).effect : null
+  const effect = christmas ? "snow" : weather ? describeWeather(weather.code, weather.day).effect : null
   const [paused, setPaused] = useState(document.hidden)
   useEffect(() => {
     const update = () => setPaused(document.hidden)
@@ -244,7 +246,30 @@ export function WeatherBackground() {
     return () => document.removeEventListener("visibilitychange", update)
   }, [])
   if (!effect) return null
-  return <div aria-hidden="true" className={`weather-background weather-${effect} pointer-events-none fixed inset-x-0 bottom-0 top-16 z-0 overflow-hidden motion-reduce:hidden`}>
-    {Array.from({ length: effect === "snow" ? 30 : 40 }, (_, index) => <span key={index} className="weather-particle absolute -top-8" style={{ left: `${(index * 37.7) % 100}%`, animationDelay: `${-(index * 0.73)}s`, animationDuration: `${effect === "snow" ? 9 + index % 8 : 1.3 + (index % 5) * 0.2}s`, animationPlayState: paused ? "paused" : "running", "--weather-drift": `${effect === "snow" ? (index % 2 ? 45 : -35) : -30}px`, width: effect === "snow" ? `${2 + index % 4}px` : undefined, height: effect === "snow" ? `${2 + index % 4}px` : undefined } as CSSProperties} />)}
-  </div>
+  const snow = effect === "snow"
+  const count = christmas ? 56 : snow ? 30 : 40
+
+  return (
+    <div aria-hidden="true" className={`weather-background ${christmas ? "christmas-snow" : `weather-${effect}`} pointer-events-none fixed inset-x-0 bottom-0 top-16 z-0 overflow-hidden motion-reduce:hidden`}>
+      {Array.from({ length: count }, (_, index) => {
+        const crystal = christmas && index % 4 === 0
+        const size = crystal ? 14 + index % 9 : (christmas ? 4 : 2) + index % 4
+        const style = {
+          left: `${(index * 37.7) % 100}%`,
+          animationDelay: `${-(index * 0.73)}s`,
+          animationDuration: `${snow ? 9 + index % 8 : 1.3 + (index % 5) * 0.2}s`,
+          animationPlayState: paused ? "paused" : "running",
+          "--weather-drift": `${snow ? (index % 2 ? 45 : -35) : -30}px`,
+          width: snow ? size : undefined,
+          height: snow ? size : undefined,
+        } as CSSProperties
+
+        return (
+          <span key={index} className={`weather-particle absolute -top-8 ${crystal ? "snow-crystal" : ""}`} style={style}>
+            {crystal && <Snowflake size={size} strokeWidth={1.6} />}
+          </span>
+        )
+      })}
+    </div>
+  )
 }

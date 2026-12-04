@@ -85,7 +85,7 @@ export function MyBellTopBar() {
   }, [searchExpanded])
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm">
+    <header className="mybell-header sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm">
       {/* 마이벨 전용: 좌측 패딩 제거해 사이드바와 정렬, 우측은 Header와 동일 */}
       <div className="flex h-16 w-full items-center justify-between gap-4 pl-4 pr-4">
         {/* 브랜드 + 우리벨 — 메인 Header와 완전히 동일한 구조 */}

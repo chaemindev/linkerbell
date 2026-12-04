@@ -63,7 +63,7 @@ export function MyBellTodoList() {
 
   return (
     <section aria-labelledby="mybell-todos" className="min-w-0 space-y-3">
-      <header className="flex flex-wrap items-center gap-2 px-1">
+      <header className="todo-heading flex flex-wrap items-center gap-2 px-1">
         <Star aria-hidden="true" className="size-5 shrink-0 fill-yellow-300 text-yellow-500" />
         <h2 id="mybell-todos" className="text-base font-bold text-slate-800">오늘의 할 일</h2>
         {/* <span aria-live="polite" className="text-xs font-medium tabular-nums text-slate-500">
@@ -73,12 +73,12 @@ export function MyBellTodoList() {
           role="progressbar"
           aria-label="할 일 완료율"
           aria-valuenow={Math.round(percent)}
-          className="ml-auto h-1.5 w-1/5 overflow-hidden rounded-full bg-slate-200"
+          className="todo-progress ml-auto h-1.5 w-1/5 overflow-hidden rounded-full bg-slate-200"
         >
-          <div className="h-full rounded-full bg-yellow-400 transition-[width]" style={{ width: `${percent}%` }} />
+          <div className="todo-progress-bar h-full rounded-full bg-yellow-400 transition-[width]" style={{ width: `${percent}%` }} />
         </div>
       </header>
-      <div className="rounded-xl bg-white/90 p-4">
+      <div className="christmas-link-card rounded-xl bg-white/90 p-4">
         <MyBellTodoWeek
           selectedDate={selectedDate}
           todos={allTodos}
@@ -156,7 +156,7 @@ export function MyBellTodoList() {
                             <input
                               type="checkbox"
                               aria-label={todo.title}
-                              className="peer size-full cursor-pointer appearance-none rounded border border-slate-300 bg-white checked:border-teal-600 checked:bg-teal-600 focus-visible:outline-teal-400"
+                              className="todo-check peer size-full cursor-pointer appearance-none rounded border border-slate-300 bg-white checked:border-teal-600 checked:bg-teal-600 focus-visible:outline-teal-400"
                               checked={todo.completed}
                               onChange={() => toggleTodo(todo.id)}
                             />

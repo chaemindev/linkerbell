@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 20" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .glow { animation: twinkle 3.2s ease-in-out infinite; }
+      .gold { animation-delay: -1.6s; }
+      .green { animation-delay: -.8s; }
+      .lavender { animation-delay: -2.4s; }
+      @keyframes twinkle {
+        0%, 65%, 100% { opacity: .08; transform: scale(.76); }
+        30% { opacity: 1; transform: scale(1.08); }
+      }
+    }
+  </style>
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#fffafa"/>
+      <stop offset=".35" stop-color="#ffe1a0" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffd476" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M0 4Q40 12 80 4T160 4" stroke="#a8bcb1" stroke-width="1.5"/>
+  <path d="M20 7v3m40-3v3m40-9v3m40-3v3" stroke="#a8bcb1" stroke-width="2"/>
+  <g transform="translate(20 13)">
+    <circle r="4.3" fill="#df638e"/>
+    <circle class="glow" r="8.5" fill="url(#light)" opacity=".45"/>
+  </g>
+  <g transform="translate(60 13)">
+    <circle r="4.3" fill="#e6ab39"/>
+    <circle class="glow gold" r="8.5" fill="url(#light)" opacity=".45"/>
+  </g>
+  <g transform="translate(100 7)">
+    <circle r="4.3" fill="#47b98d"/>
+    <circle class="glow green" r="8.5" fill="url(#light)" opacity=".45"/>
+  </g>
+  <g transform="translate(140 7)">
+    <circle r="4.3" fill="#9878da"/>
+    <circle class="glow lavender" r="8.5" fill="url(#light)" opacity=".45"/>
+  </g>
+</svg>

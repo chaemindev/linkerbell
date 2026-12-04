@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 64" fill="none">
+  <!-- A slightly crooked pair of antlers. -->
+  <g stroke="#805443" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m45 22-8-9-1-8m2 10-8-2m6-4-4-3"/>
+    <path d="m62 22 7-10 1-8m-2 11 8-4m-6-3 4-4"/>
+  </g>
+  <path d="M42 27c-9 3-15-3-17-10 8-2 15 1 17 10Zm23-1c4-7 10-10 17-8-2 8-8 12-17 8Z" fill="#c48961"/>
+  <path d="m30 20 8 5m31 0 8-4" stroke="#efa6a2" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M34 33c0-13 9-18 19-18s19 6 19 18c0 10-9 15-19 15s-19-5-19-15Z" fill="#d79e73"/>
+  <ellipse cx="53" cy="37" rx="11" ry="8" fill="#ffe5c3"/>
+  <g fill="#51372f"><ellipse cx="44" cy="30" rx="1.5" ry="2"/><ellipse cx="62" cy="30" rx="1.5" ry="2"/></g>
+  <g fill="#ed9c96"><ellipse cx="39.5" cy="34.5" rx="3" ry="1.6"/><ellipse cx="66.5" cy="34.5" rx="3" ry="1.6"/></g>
+  <ellipse cx="53" cy="33.5" rx="5.2" ry="4" fill="#e94f65"/>
+  <circle cx="51.4" cy="32.4" r="1" fill="#ffdfd5"/>
+  <path d="M50 39q3 3 6 0" stroke="#805443" stroke-linecap="round" stroke-width="1.4"/>
+  <!-- Hooves peek over the open mint parcel. -->
+  <rect x="31" y="44" width="45" height="16" rx="3" fill="#67bfa1"/>
+  <rect x="29" y="42" width="49" height="6" rx="2" fill="#95d6b8"/>
+  <path fill="#ffd35f" d="M50 42h7v18h-7z"/>
+  <g fill="#865b47"><rect x="36" y="40" width="7" height="6" rx="3"/><rect x="64" y="40" width="7" height="6" rx="3"/></g>
+  <path d="M54 49c-3-5-10-6-9-2s6 5 9 2c5 4 10 2 10-1s-5-4-10 1Z" fill="#ee7996"/>
+  <circle cx="54" cy="49" r="2.3" fill="#cc556f"/>
+  <path fill="#edbc50" d="m14 27 1.5 4.5L20 33l-4.5 1.5L14 39l-1.5-4.5L8 33l4.5-1.5Zm76-16 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+</svg>

@@ -1,3 +1,5 @@
+import { useSyncExternalStore, type CSSProperties } from "react"
+import { isChristmasThemeActive, subscribeChristmasTheme } from "@/lib/christmasTheme"
 import linkerbellImg from "@/assets/linkerbell.png"
 import { Sparkles } from 'lucide-react'
 import { useBirthdayStore } from '@/store/useBirthdayStore'
@@ -17,7 +19,7 @@ const letterAscent: Record<string, number> = {
   l: 0.745,
 }
 
-function flameSeat(letter: string) {
+function letterTop(letter: string) {
   return `${(0.163 + (letterAscent[letter] ?? 0.7)).toFixed(3)}em`
 }
 
@@ -29,6 +31,7 @@ const fairyBalloons = [
 ]
 
 export function PageTitle() {
+  const christmas = useSyncExternalStore(subscribeChristmasTheme, isChristmasThemeActive)
   const isBirthdayToday = useBirthdayStore((state) => state.isBirthdayToday)
   return (
 <div className="weather-page-title flex flex-col items-center justify-center gap-8 mb-5 border-b border-slate-100 group">
@@ -50,23 +53,27 @@ export function PageTitle() {
       </span>
     </span>
 
-    <h2 className={`flex items-center gap-3 text-4xl font-medium tracking-[-0.005em] text-slate-800/90 leading-none sm:text-[2.7rem] ${isBirthdayToday ? 'pt-10' : 'pt-6'}`}>
-      {isBirthdayToday ? (
-        <span className="inline-flex items-end whitespace-nowrap text-[3.25rem] sm:text-[3.6rem]" aria-label={brand} style={{ fontFamily: "'Jua', sans-serif" }}>
+    <h2 aria-label={brand} className={`flex items-center gap-3 text-4xl font-medium tracking-[-0.005em] text-slate-800/90 leading-none sm:text-[2.7rem] ${isBirthdayToday ? 'pt-10' : 'pt-6'}`}>
+      {isBirthdayToday || christmas ? (
+        <span className="inline-flex items-end whitespace-nowrap text-[3.25rem] sm:text-[3.6rem]" style={{ fontFamily: "'Jua', sans-serif" }}>
           {Array.from(brand, (letter, index) => (
             <span
               key={index}
               aria-hidden="true"
-              className="birthday-letter relative inline-block"
-              style={{ color: letterColors[index % letterColors.length] }}
+              data-letter={letter}
+              className={`title-letter relative inline-block ${isBirthdayToday ? 'birthday-letter' : ''}`}
+              style={{
+                '--letter-top': letterTop(letter),
+                color: isBirthdayToday ? letterColors[index % letterColors.length] : undefined,
+              } as CSSProperties}
             >
               {letter}
-              <span className="birthday-flame" style={{ bottom: flameSeat(letter), left: letter === "L" ? "calc(50% - 9px)" : letter === "k" ? "calc(50% - 6px)" : "50%", }} />
+              {isBirthdayToday && <span className="birthday-flame" style={{ bottom: "var(--letter-top)", left: letter === "L" ? "calc(50% - 9px)" : letter === "k" ? "calc(50% - 6px)" : "50%", }} />}
             </span>
           ))}
         </span>
       ) : brand}
-      <div className="group/sparkle relative inline-flex cursor-default items-center justify-center transition-all duration-300 ease-out hover:scale-110 hover:rotate-3">
+      <div className="title-fairy group/sparkle relative inline-flex cursor-default items-center justify-center transition-all duration-300 ease-out hover:scale-110 hover:rotate-3">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-violet-100 bg-[white] p-2 shadow-sm">
           <img
             src={linkerbellImg}

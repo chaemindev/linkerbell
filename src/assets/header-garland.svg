@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 24" fill="none">
+  <defs>
+    <g id="leaves">
+      <ellipse cx="4" cy="-2" rx="5" ry="2.4" transform="rotate(-28 4 -2)" fill="#398064"/>
+      <ellipse cx="6" cy="2" rx="4.3" ry="2.2" transform="rotate(24 6 2)" fill="#79a87b"/>
+    </g>
+    <g id="bulb">
+      <path d="M0 0v3" stroke="#89784e" stroke-width="1.3"/>
+      <circle cy="5.5" r="3.4" fill="currentColor"/>
+      <circle cx="-1" cy="4.5" r=".9" fill="#fffaf2"/>
+    </g>
+  </defs>
+  <path d="M0 7q45 10 90 0t90 0 90 0 90 0" stroke="#73927c" stroke-width="1.2"/>
+  <use href="#leaves" transform="translate(15 10)"/>
+  <use href="#leaves" transform="translate(95 6) rotate(162)"/>
+  <use href="#leaves" transform="translate(152 3) rotate(14)"/>
+  <use href="#bulb" transform="translate(38 12)" color="#edba56"/>
+  <use href="#bulb" transform="translate(125 2.3)" color="#df9093"/>
+  <g transform="translate(68 10)">
+    <path d="m-1 1-4 7 2.5-1 1.5 1 2-7m0 0 2 7 1.5-1 2.5 1-4-7" fill="#ab394c"/>
+    <path d="M0 0C-4-4-10-7-10-2s4 6 10 2Zm0 0c4-4 10-7 10-2S6 4 0 0Z" fill="#d85264"/>
+    <rect x="-2" y="-2.5" width="4" height="5" rx="1.7" fill="#b53c50"/>
+  </g>
+  <use href="#leaves" transform="translate(198 10) rotate(165)"/>
+  <use href="#leaves" transform="translate(200 10) rotate(-14)"/>
+  <g fill="#c94250">
+    <circle cx="196.5" cy="11" r="2.7"/>
+    <circle cx="202" cy="11.5" r="2.6"/>
+    <circle cx="199" cy="15" r="2.8"/>
+    <circle cx="195.8" cy="10.1" r=".7" fill="#ffe2cb"/>
+  </g>
+  <use href="#bulb" transform="translate(230 12)" color="#e9af58"/>
+  <path d="M266 8v4" stroke="#a1844b" stroke-width="1.3"/>
+  <path d="m266 10 2.1 4.1 4.5.7-3.3 3.2.8 4.5-4.1-2.1-4.1 2.1.8-4.5-3.3-3.2 4.5-.7Z"
+    fill="#f1c45d" stroke="#bf8a38" stroke-width=".8" stroke-linejoin="round"/>
+  <use href="#leaves" transform="translate(301 3) rotate(12)"/>
+  <use href="#bulb" transform="translate(336 3)" color="#d66d76"/>
+</svg>

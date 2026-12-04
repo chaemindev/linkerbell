@@ -119,9 +119,9 @@ export function NoticeBoardCard() {
   const [visibleCount, setVisibleCount] = useState(NOTICE_PAGE_SIZE)
 
   return (
-    <div className="flex flex-col gap-5 rounded-3xl bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_20px_40px_-20px_rgba(15,23,42,0.14)]">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
+    <div className="notice-board flex flex-col gap-5 rounded-3xl bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_20px_40px_-20px_rgba(15,23,42,0.14)]">
+      <div className="notice-board-header flex items-center justify-between">
+        <div className="notice-board-title flex items-center gap-2">
           <Star className="size-6 shrink-0 fill-current text-amber-400" strokeWidth={0} aria-hidden="true" />
           <h3 className="text-xl font-bold tracking-tight text-slate-900">공지사항</h3>
         </div>

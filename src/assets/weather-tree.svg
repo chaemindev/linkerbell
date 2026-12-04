@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 32" fill="none">
+  <!-- Smiling little Christmas tree with a star on top. -->
+  <path d="m15 1.2 1.3 2.7 3 .4-2.2 2 .5 3-2.6-1.4-2.6 1.4.5-3-2.2-2 3-.4Z" fill="#ffd36b" stroke="#f3b93f" stroke-width=".6" stroke-linejoin="round"/>
+  <path d="M15 8.5 22 16h-3l5.5 7.5h-19L11 16H8Z" fill="#4fae7f" stroke="#4fae7f" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M10.6 16.6q4.4 2.2 8.8 0M8 23.4q7 2.6 14 0" stroke="#fffaf1" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="12.6" y="25.4" width="4.8" height="4.4" rx="1.4" fill="#c98b5e"/>
+  <g fill="#3d3330"><circle cx="12.6" cy="13.6" r="1"/><circle cx="17.4" cy="13.6" r="1"/></g>
+  <path d="M13.8 15.4q1.2 1.1 2.4 0" stroke="#3d3330" stroke-width=".9" stroke-linecap="round"/>
+  <g fill="#ff9aa6" opacity=".9"><ellipse cx="11" cy="15.3" rx="1.3" ry=".8"/><ellipse cx="19" cy="15.3" rx="1.3" ry=".8"/></g>
+  <circle cx="9.6" cy="21.2" r="1.3" fill="#ff6b7d"/>
+  <circle cx="20.8" cy="20.4" r="1.3" fill="#ffd36b"/>
+  <circle cx="15" cy="20" r="1.1" fill="#7cc8f0"/>
+</svg>

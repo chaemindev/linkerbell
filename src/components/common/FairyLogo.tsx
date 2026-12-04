@@ -4,7 +4,7 @@ import linkerbellImg from "@/assets/linkerbell.png"
 
 export default function FairyLogo() {
   return (
-<div className="relative flex flex-col items-center justify-center shrink-0 group">
+    <div className="fairy-logo relative flex flex-col items-center justify-center shrink-0 group">
       <div className="relative h-13 w-13 rounded-full border-2 border-violet-100 bg-white/80 overflow-hidden shadow-sm transition-transform group-hover:scale-105">
         <img 
           src={linkerbellImg} // 요정 이미지만 있는 파일 경로

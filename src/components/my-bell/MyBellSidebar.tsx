@@ -120,7 +120,7 @@ export function MyBellSidebar({ categories, recentLinks, onAddCategory }: Props)
   }
 
   return (
-    <aside className="flex w-64 shrink-0 flex-col overflow-y-auto border-r bg-white/90">
+    <aside className="bell-sidebar flex w-64 shrink-0 flex-col overflow-y-auto border-r bg-white/90">
       {/* User profile */}
       <div className="flex items-center gap-3 border-b px-5 py-4">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet-100">
@@ -174,9 +174,9 @@ export function MyBellSidebar({ categories, recentLinks, onAddCategory }: Props)
       </div>
 
       {/* Collections */}
-      <div className="px-4 pt-5">
+      <div className="sidebar-categories px-4 pt-5">
         <div className="mb-3 flex items-center justify-between">
-          <p className="text-[15px] font-bold uppercase tracking-widest text-slate-400">카테고리</p>
+          <p className="sidebar-category-heading text-[15px] font-bold uppercase tracking-widest text-slate-400">카테고리</p>
           <button
             type="button"
             aria-label={adding ? "카테고리 추가 닫기" : "카테고리 추가"}

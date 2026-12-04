@@ -70,7 +70,7 @@ export function FeaturedLinksRow({
     <section className="mt-12 mb-5" aria-labelledby={SECTION_HEADING_ID}>
       <div className="flex items-center gap-1 border-b border-slate-100/90 pb-3 dark:border-slate-800/80">
         <div
-          className="size-1.5 shrink-0 rounded-full bg-[#1B5E4A] dark:bg-emerald-400/80"
+          className="core-heading-dot size-1.5 shrink-0 rounded-full bg-[#1B5E4A] dark:bg-emerald-400/80"
           aria-hidden
         />
         <h2
@@ -95,7 +95,7 @@ export function FeaturedLinksRow({
         return (
           <div
             key={rowKey}
-            className="group/item flex w-16 shrink-0 flex-col items-center gap-1.5 touch-manipulation sm:w-[4.5rem]"
+            className="core-link-item group/item flex w-16 shrink-0 flex-col items-center gap-1.5 touch-manipulation sm:w-[4.5rem]"
           >
             <div className="relative">
               <DebouncedLink
@@ -108,7 +108,7 @@ export function FeaturedLinksRow({
                 title={normalizeLinkHref(item.url) ?? item.url}
                 aria-label={`${item.title}, 새 탭에서 열기`}
                 className={cn(
-                  "focus-visible:ring-ring flex size-11 shrink-0 items-center justify-center rounded-full border p-0 text-sm font-medium shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[border-color,background-color,color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:size-12",
+                  "core-link-icon relative focus-visible:ring-ring flex size-11 shrink-0 items-center justify-center rounded-full border p-0 text-sm font-medium shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[border-color,background-color,color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:size-12",
                   bgClass,
                 )}
               >

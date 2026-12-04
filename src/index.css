@@ -263,7 +263,7 @@
 
 /* Weather sits beneath the content and never intercepts link clicks. */
 .weather-widget > summary::-webkit-details-marker { display: none; }
-.weather-snow .weather-particle {
+:is(.weather-snow, .christmas-snow) .weather-particle {
   border-radius: 50%;
   border: 0;
   background: radial-gradient(circle, #fff 0 24%, rgba(255, 255, 255, .85) 43%, rgba(255, 255, 255, .25) 65%, transparent 76%);
@@ -349,4 +349,408 @@
 }
 .weather-shell:has(.weather-snow, .weather-rain) footer p {
   color: #3d5875;
+}
+
+.weather-shell[data-theme="christmas"] {
+  background-color: #f4f6ef;
+  background-image: radial-gradient(ellipse at top left, #c9e2d7, transparent 68%),
+    radial-gradient(ellipse at top right, #f6e7dc, transparent 60%);
+  background-attachment: fixed;
+}
+
+[data-theme="christmas"] header.sticky {
+  background: url("./assets/header-rudolph.svg") right 3.5rem top 1px / auto 61px no-repeat,
+    radial-gradient(circle at 18px 12px, #fff 0 1.5px, transparent 2px) 0 0 / 69px 43px,
+    linear-gradient(105deg, #fffaf0 18%, #f6f5e9 55%, #dfece1);
+}
+
+[data-theme="christmas"] header.sticky,
+[data-theme="christmas"] .weather-page-title,
+[data-theme="christmas"] [aria-labelledby="featured-links-heading"] > div:first-child {
+  border-bottom: 0;
+}
+
+[data-theme="christmas"] header.mybell-header {
+  background: url("./assets/header-polar-bear.svg") right 3.5rem top 1px / auto 61px no-repeat,
+    radial-gradient(ellipse at 73% 0, #f8d88140 0, transparent 55%),
+    linear-gradient(105deg, #27845e, #36966d 65%, #76af80);
+}
+
+[data-theme="christmas"] header.mybell-header h1 {
+  color: #fff9e9;
+}
+
+[data-theme="christmas"] header.mybell-header h2 {
+  color: #e0efd8;
+}
+
+/* A soft warm wash follows the header. */
+[data-theme="christmas"] header.mybell-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 44px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #36966d24, transparent);
+}
+
+[data-theme="christmas"] header.mybell-header a[aria-label="팀 링크 페이지로 이동"] {
+  border-color: #e8f2df66;
+  background: #e3f2df14;
+  color: #fff8e7;
+  box-shadow: none;
+}
+
+[data-theme="christmas"] header.mybell-header a[aria-label="팀 링크 페이지로 이동"]:hover {
+  border-color: #f0e1b599;
+  background: #e3f2df2e;
+  color: #fffbed;
+  box-shadow: none;
+}
+
+/* Only while collapsed; the expanded field has a white background. */
+[data-theme="christmas"] header.mybell-header button[aria-label="검색 열기"] {
+  color: #fff9e9;
+}
+
+@media (max-width: 639px) {
+  [data-theme="christmas"] header.sticky {
+    background-position: right 3.4rem top 8px, 0 0, center;
+    background-size: auto 46px, 69px 43px, cover;
+  }
+}
+
+/* Fit the raised hat inside the original single-row header. */
+[data-theme="christmas"] header .fairy-logo {
+  transform: translateY(6px);
+}
+
+[data-theme="christmas"] header .fairy-logo > div {
+  width: 40px;
+  height: 40px;
+}
+
+header:not(.mybell-header) .fairy-logo > div {
+  background-color: #fff;
+}
+
+[data-theme="christmas"] header.sticky::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 90%;
+  height: 24px;
+  pointer-events: none;
+  background: url("./assets/header-garland.svg") center / 360px 25px repeat-x;
+}
+
+/* Clear the hanging ornaments below the My Bell header. */
+[data-theme="christmas"] .mybell-main {
+  padding-top: 3rem;
+}
+
+[data-theme="christmas"]:has(.mybell-header) .bell-sidebar {
+  padding-top: 1.5rem;
+}
+
+[data-theme="christmas"] header.mybell-header::after {
+  top: calc(100% - 2px);
+  height: 34px;
+  background: url("./assets/mybell-header-garland.svg") left top / 360px 34px repeat-x;
+}
+
+[data-theme="christmas"] header h1,
+.weather-shell[data-theme="christmas"] .weather-page-title h2 {
+  color: #214e3d;
+}
+
+[data-theme="christmas"] :is(.fairy-logo, .title-fairy)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  bottom: 100%;
+  left: 85%;
+  width: 60%;
+  aspect-ratio: 4 / 3;
+  /* Seat the illustrated brim on the badge rim; the pompom extends to its right. */
+  transform: translate(-45%, 45%) rotate(27deg);
+  transform-origin: 38% 78%;
+  background: url("./assets/fairy-santa-hat.svg") center / contain no-repeat;
+}
+
+[data-theme="christmas"] :is(.fairy-logo, .title-fairy) > .lucide-sparkles {
+  display: none;
+}
+
+.christmas-snow .weather-particle {
+  --snow-blur: .2px;
+  box-shadow: 0 1px 3px #72999680, 0 0 5px #fff;
+}
+
+.christmas-snow .snow-crystal {
+  color: #fff;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 1px #678d95);
+}
+
+[data-theme="christmas"] .christmas-link-card {
+  position: relative;
+  padding-top: 1.75rem;
+}
+
+[data-theme="christmas"] .christmas-link-card::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0 0 auto;
+  height: 20px;
+  border-radius: inherit;
+  background: url("./assets/christmas-lights.svg") center top / 160px 20px repeat-x;
+}
+
+[data-theme="christmas"] .my-bell-category-marker {
+  width: 19px;
+  height: 16px;
+  border-radius: 0;
+  background: url("./assets/core-holly.svg") center / contain no-repeat;
+}
+
+[data-theme="christmas"] .title-letter {
+  color: #205c48;
+  text-shadow: 0 1px #fff9de, 0 2px 1px #63857655;
+}
+
+[data-theme="christmas"] .title-letter:nth-child(n + 7) {
+  color: #a42f43;
+}
+
+/* Clip a frosted copy to each glyph’s upper contour, including the dot of the i. */
+[data-theme="christmas"] .title-letter::before {
+  content: attr(data-letter);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #fff;
+  -webkit-text-stroke: .025em #fff;
+  text-shadow: 0 .035em .015em #a8cfda;
+  transform: translateY(-.025em);
+  mask-image: linear-gradient(to top, transparent calc(var(--letter-top) - .105em),
+    black calc(var(--letter-top) - .075em));
+}
+
+[data-theme="christmas"] .bell-sidebar {
+  position: relative;
+  padding-bottom: 6.5rem;
+  background: linear-gradient(165deg, #fffaf0, #fffdf8 9rem, #f4f8f2);
+  border-color: #d8dfcf;
+}
+
+[data-theme="christmas"] .bell-sidebar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  aspect-ratio: 260 / 84;
+  pointer-events: none;
+  background: url("./assets/sidebar-christmas-village.svg") center bottom / 100% auto no-repeat;
+}
+
+[data-theme="christmas"] .bell-sidebar .weather-date-marker {
+  display: inline-block;
+  width: 24px;
+  height: 26px;
+  font-size: 0;
+  flex: 0 0 24px;
+  background: url("./assets/weather-tree.svg") center / contain no-repeat;
+}
+
+[data-theme="christmas"] .weather-popover {
+  border-color: #dfe6d6;
+  background: linear-gradient(180deg, #fffaf0, #fff 5rem);
+}
+
+[data-theme="christmas"] .sidebar-search {
+  border-color: #dfe6d6;
+}
+
+[data-theme="christmas"] .sidebar-search:focus-within {
+  border-color: #9fc6ae;
+}
+
+[data-theme="christmas"] :is(.sidebar-category-item, .sidebar-link):hover {
+  background: #edf5ef;
+  color: #285740;
+}
+
+[data-theme="christmas"] .sidebar-link-list {
+  border-left: 1px dashed #c5dccb;
+}
+
+[data-theme="christmas"] .todo-heading::before {
+  content: "";
+  flex: 0 0 24px;
+  height: 21px;
+  background: url("./assets/core-holly.svg") center / contain no-repeat;
+}
+
+[data-theme="christmas"] .todo-heading > svg {
+  display: none;
+}
+
+[data-theme="christmas"] .todo-heading h2 {
+  color: #285740;
+}
+
+[data-theme="christmas"] .todo-progress {
+  background: #e3eee6;
+}
+
+[data-theme="christmas"] .todo-progress-bar {
+  background: repeating-linear-gradient(-45deg, #e8707f 0 4px, #fff4ec 4px 8px);
+}
+
+[data-theme="christmas"] .todo-today {
+  color: #285740;
+}
+
+[data-theme="christmas"] .todo-today:hover {
+  background: #edf5ef;
+}
+
+[data-theme="christmas"] .todo-day[aria-pressed="true"] {
+  background: linear-gradient(160deg, #ff6b7d, #e83f56);
+}
+
+[data-theme="christmas"] .todo-day[aria-pressed="false"]:hover {
+  background: #edf5ef;
+}
+
+[data-theme="christmas"] .todo-check:checked {
+  border-color: #c84c5c;
+  background: #c84c5c;
+}
+
+[data-theme="christmas"] .sidebar-category-heading {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: #285740;
+}
+
+[data-theme="christmas"] .sidebar-category-heading::before {
+  content: "";
+  flex: 0 0 26px;
+  height: 26px;
+  background: url("./assets/sidebar-wreath.svg") center / contain no-repeat;
+}
+
+[data-theme="christmas"] .sidebar-category-heading > .lucide-heart {
+  display: none;
+}
+
+[data-theme="christmas"] .core-heading-dot {
+  display: none;
+}
+
+.weather-shell[data-theme="christmas"] #featured-links-heading {
+  gap: .45rem;
+  padding: .2rem .95rem .2rem .55rem;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #27845e, #36966d 70%, #4fa67a);
+  color: #fffaf0;
+  letter-spacing: .09em;
+}
+
+[data-theme="christmas"] #featured-links-heading::before {
+  content: "";
+  width: 24px;
+  height: 21px;
+  background: url("./assets/core-holly.svg") center / contain no-repeat;
+}
+
+[data-theme="christmas"] .core-link-item {
+  --gift-ribbon: #f47696;
+}
+
+[data-theme="christmas"] .core-link-item:nth-child(3n + 2) {
+  --gift-ribbon: #64cda2;
+}
+
+[data-theme="christmas"] .core-link-item:nth-child(3n) {
+  --gift-ribbon: #ffcf48;
+}
+
+[data-theme="christmas"] .core-link-icon::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  width: 22px;
+  height: 16px;
+  transform: rotate(-20deg);
+  background: var(--gift-ribbon);
+  mask: url("./assets/gift-bow.svg") center / contain no-repeat;
+}
+
+[data-theme="christmas"] .notice-board {
+  position: relative;
+}
+
+/* Room for the village and sleigh above the notice board; shifting the whole grid keeps card rows aligned. */
+[data-theme="christmas"] div:has(> .notice-board) {
+  padding-top: 3.5rem;
+}
+
+[data-theme="christmas"] .notice-board::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: -10px;
+  left: 8px;
+  right: 8px;
+  height: 18px;
+  background: url("./assets/notice-snowcap.svg") center / 100% 100% no-repeat;
+}
+
+[data-theme="christmas"] .notice-board-title::before {
+  content: "";
+  flex: 0 0 44px;
+  height: 41px;
+  margin-block: -6px;
+  background: url("./assets/notice-snowman.svg") center / contain no-repeat;
+}
+
+[data-theme="christmas"] .notice-board-title > svg {
+  display: none;
+}
+
+[data-theme="christmas"] .notice-board-title h3 {
+  color: #285740;
+}
+
+[data-theme="christmas"] .notice-board::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  bottom: calc(100% - 6px);
+  left: 0;
+  right: 0;
+  height: 98px;
+  background: url("./assets/notice-sleigh.svg") 12px 4px / 92px 36px no-repeat,
+    url("./assets/notice-winter-village.svg") center bottom / min(260px, 94%) auto no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="christmas"] .notice-board::after {
+    animation: notice-sleigh-fly 9s linear -3s infinite;
+  }
+}
+
+@keyframes notice-sleigh-fly {
+  from { background-position: -100px 8px, center bottom; }
+  to { background-position: calc(100% + 100px) 2px, center bottom; }
 }

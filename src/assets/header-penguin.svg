@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 64" fill="none">
+  <!-- Penguin in a Santa hat, waving one flipper. -->
+  <path d="M33 40c-6-1-10-6-9-10 4 0 8 4 10 8Z" fill="#2b3a55"/>
+  <path d="M73 36c5-4 10-5 12-3-2 4-6 7-11 7Z" fill="#2b3a55"/>
+  <ellipse cx="53" cy="38" rx="20" ry="22" fill="#2b3a55"/>
+  <path d="M53 22c-9 0-14 6-14 14 0 11 6 21 14 21s14-10 14-21c0-8-5-14-14-14Z" fill="#fffaf2"/>
+  <g fill="#ffb347"><ellipse cx="45" cy="60" rx="5" ry="2.4"/><ellipse cx="61" cy="60" rx="5" ry="2.4"/></g>
+
+  <g fill="#2b3a55"><ellipse cx="47.5" cy="31" rx="1.9" ry="2.3"/><ellipse cx="58.5" cy="31" rx="1.9" ry="2.3"/></g>
+  <g fill="#fff"><circle cx="48.1" cy="30.2" r=".7"/><circle cx="59.1" cy="30.2" r=".7"/></g>
+  <g fill="#ff9aa5"><ellipse cx="43.5" cy="36" rx="2.8" ry="1.6"/><ellipse cx="62.5" cy="36" rx="2.8" ry="1.6"/></g>
+  <path d="M50 34.5h6l-3 3.5Z" fill="#ffb347"/>
+
+  <path d="M35 43q18 7 36 0l-1 5q-17 6-34 0Z" fill="#ff5c72"/>
+  <path d="M62 46l4 9-4 1-3-9Z" fill="#ff5c72"/>
+  <g stroke="#fff3f0" stroke-width="1.4" stroke-linecap="round"><path d="M44 45.5v3M52 46.5v3M60 45.5v3"/></g>
+
+  <path d="M35 22c2-12 10-18 20-17 7 1 14 6 17 12l6 6-5 3-6-5c-7-3-21-2-32 1Z" fill="#ff5c72"/>
+  <rect x="33" y="19" width="40" height="7" rx="3.5" fill="#fffaf2"/>
+  <circle cx="78" cy="26" r="4.2" fill="#fffaf2"/>
+
+  <path fill="#ffe08a" d="m16 26 1.5 4.5L22 32l-4.5 1.5L16 38l-1.5-4.5L10 32l4.5-1.5Zm78-14 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+</svg>

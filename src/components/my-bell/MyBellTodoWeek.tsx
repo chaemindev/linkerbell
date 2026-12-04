@@ -38,7 +38,7 @@ export function MyBellTodoWeek({ selectedDate, todos, onSelect }: Props) {
           <button type="button" aria-label="이전 주" className="rounded p-1 text-slate-500 hover:bg-slate-100" onClick={() => onSelect(offsetDate(monday, Math.min(weekdayIndex, 4) - 7))}>
             <ChevronLeft className="size-4" />
           </button>
-          <button type="button" className="rounded px-2 py-1 font-medium text-teal-700 hover:bg-teal-50" onClick={() => onSelect(getSeoulDateKey())}>오늘</button>
+          <button type="button" className="todo-today rounded px-2 py-1 font-medium text-teal-700 hover:bg-teal-50" onClick={() => onSelect(getSeoulDateKey())}>오늘</button>
           <button type="button" aria-label="다음 주" className="rounded p-1 text-slate-500 hover:bg-slate-100" onClick={() => onSelect(offsetDate(monday, Math.min(weekdayIndex, 4) + 7))}>
             <ChevronRight className="size-4" />
           </button>
@@ -58,7 +58,7 @@ export function MyBellTodoWeek({ selectedDate, todos, onSelect }: Props) {
               aria-label={`${date} ${weekday}요일, 할 일 ${items.length}개 중 ${completed}개 완료`}
               onClick={() => onSelect(date)}
               className={cn(
-                "flex min-w-0 flex-col items-center gap-1 rounded-lg py-2 focus-visible:-outline-offset-2",
+                "todo-day flex min-w-0 flex-col items-center gap-1 rounded-lg py-2 focus-visible:-outline-offset-2",
                 selected ? "bg-teal-600 text-white" : "text-slate-700 hover:bg-slate-50",
               )}
             >

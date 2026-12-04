@@ -203,7 +203,7 @@ export function Container() {
 
   return (
     <div className="flex w-full flex-1 flex-col lg:flex-row">
-      <aside aria-label="우리벨 사이드 영역" className={`relative hidden shrink-0 bg-white/90 lg:block ${sidebarCollapsed ? "w-0 p-0" : "w-full border-b p-4 lg:w-75 lg:border-b-0 lg:border-r"}`}>
+      <aside aria-label="우리벨 사이드 영역" className={`bell-sidebar relative hidden shrink-0 bg-white/90 lg:block ${sidebarCollapsed ? "w-0 p-0" : "w-full border-b p-4 lg:w-75 lg:border-b-0 lg:border-r"}`}>
         <div className={`absolute right-0 top-0 z-20 translate-x-full ${sidebarCollapsed ? "" : "max-lg:right-4 max-lg:translate-x-0"}`}>
           <button
             type="button"
