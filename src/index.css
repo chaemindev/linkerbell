@@ -628,11 +628,6 @@ header:not(.mybell-header) .fairy-logo > div {
   background: #edf5ef;
 }
 
-[data-theme="christmas"] .todo-check:checked {
-  border-color: #c84c5c;
-  background: #c84c5c;
-}
-
 [data-theme="christmas"] .sidebar-category-heading {
   display: flex;
   align-items: center;
@@ -753,4 +748,56 @@ header:not(.mybell-header) .fairy-logo > div {
 @keyframes notice-sleigh-fly {
   from { background-position: -100px 8px, center bottom; }
   to { background-position: calc(100% + 100px) 2px, center bottom; }
+}
+
+[data-theme="christmas"] .todo-panel[data-variant="week"] {
+  border-color: #cfe3d4;
+  background: #f3f8f4;
+  --todo-accent: #2f7a52;
+  --todo-accent-soft: #cfe3d4;
+  --todo-accent-line: #9cc4a8;
+  --todo-accent-text: #285740;
+}
+
+[data-theme="christmas"] .todo-panel[data-variant="day"] {
+  border-color: #f3d3d6;
+  background: #fdf4f3;
+  --todo-accent: #c84c5c;
+  --todo-accent-soft: #f3d3d6;
+  --todo-accent-line: #e6a7ae;
+  --todo-accent-text: #8f2f3c;
+}
+
+[data-theme="christmas"] .todo-panel-title,
+[data-theme="christmas"] .todo-panel-count,
+[data-theme="christmas"] .todo-panel-add:enabled {
+  color: var(--todo-accent-text);
+}
+
+[data-theme="christmas"] .todo-panel-meta {
+  color: var(--todo-accent-text);
+  opacity: .65;
+}
+
+[data-theme="christmas"] .todo-panel-input,
+[data-theme="christmas"] .todo-panel-check {
+  border-color: var(--todo-accent-line);
+}
+
+[data-theme="christmas"] .todo-panel-check:checked {
+  border-color: var(--todo-accent);
+  background: var(--todo-accent);
+}
+
+[data-theme="christmas"] .todo-panel-seg {
+  background: var(--todo-accent-soft);
+}
+
+[data-theme="christmas"] .todo-panel-seg[data-done="true"] {
+  background: var(--todo-accent);
+}
+
+[data-theme="christmas"] .todo-panel-chevron {
+  color: var(--todo-accent-text);
+  opacity: .65;
 }

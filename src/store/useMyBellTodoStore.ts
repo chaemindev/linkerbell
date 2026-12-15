@@ -8,11 +8,13 @@ export interface Todo {
   id: string
   title: string
   completed: boolean
+  /** "week"이면 주간 할 일이며 date는 그 주의 월요일 날짜 키다. */
+  scope?: "week"
 }
 
 interface TodoStore {
   todos: Todo[]
-  addTodo: (title: string, date: string) => void
+  addTodo: (title: string, date: string, scope?: Todo["scope"]) => void
   toggleTodo: (id: string) => void
   renameTodo: (id: string, value: string) => void
   deleteTodo: (id: string) => void
@@ -25,10 +27,10 @@ export const useMyBellTodoStore = create<TodoStore>()(
   persist(
     (set) => ({
       todos: [],
-      addTodo: (value, date) => {
+      addTodo: (value, date, scope) => {
         const title = value.trim()
         if (!title) return
-        const todo = { id: crypto.randomUUID(), title, date, completed: false }
+        const todo: Todo = { id: crypto.randomUUID(), title, date, completed: false, ...(scope && { scope }) }
         set((state) => ({ todos: [...state.todos, todo] }))
       },
       renameTodo: (id, value) => {
@@ -45,7 +47,12 @@ export const useMyBellTodoStore = create<TodoStore>()(
         set((state) => {
           const from = state.todos.findIndex((todo) => todo.id === id)
           const to = state.todos.findIndex((todo) => todo.id === overId)
-          if (from < 0 || to < 0 || state.todos[from].date !== state.todos[to].date) return state
+          if (
+            from < 0 ||
+            to < 0 ||
+            state.todos[from].date !== state.todos[to].date ||
+            state.todos[from].scope !== state.todos[to].scope
+          ) return state
           return { todos: arrayMove(state.todos, from, to) }
         }),
       toggleTodo: (id) =>

@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { getSeoulDateKey } from "@/lib/birthday"
+import { offsetDate } from "@/lib/todoWeek"
 import { cn } from "@/lib/utils"
 import type { Todo } from "@/store/useMyBellTodoStore"
 
@@ -11,12 +12,6 @@ const weekdayDotColors = [
   "bg-sky-300",
   "bg-fuchsia-300",
 ]
-
-function offsetDate(dateKey: string, days: number) {
-  const date = new Date(dateKey)
-  date.setUTCDate(date.getUTCDate() + days)
-  return date.toISOString().slice(0, 10)
-}
 
 interface Props {
   selectedDate: string
@@ -48,7 +43,7 @@ export function MyBellTodoWeek({ selectedDate, todos, onSelect }: Props) {
         {weekdays.map((weekday, index) => {
           const date = offsetDate(monday, index)
           const selected = date === selectedDate
-          const items = todos.filter((todo) => todo.date === date)
+          const items = todos.filter((todo) => todo.date === date && todo.scope !== "week")
           const completed = items.filter((todo) => todo.completed).length
           return (
             <button
