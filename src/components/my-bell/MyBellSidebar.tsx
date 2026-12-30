@@ -4,6 +4,7 @@ import { Check, ChevronDown, ChevronRight, Pencil, Plus, X } from "lucide-react"
 import { useMyBellStore } from "@/store/useMyBellStore"
 import { cn } from "@/lib/utils"
 import { CATEGORY_PALETTE } from "@/components/my-bell/myBellConstants"
+import { MyBellBackupControls } from "@/components/my-bell/MyBellBackupControls"
 
 function getDomain(url: string): string {
   try {
@@ -270,6 +271,8 @@ export function MyBellSidebar({ categories, recentLinks, onAddCategory }: Props)
           </ul>
         </div>
       )}
+
+      <MyBellBackupControls />
     </aside>
   )
 }

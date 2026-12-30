@@ -34,6 +34,10 @@ interface MyBellStore extends PersistedData {
   updateLink: (id: number, updates: { title?: string; url?: string; colorKey?: string | null }) => void
   deleteLink: (id: number) => void
   recordClick: (id: number) => void
+  /** 카테고리·링크 전체 교체 (백업 불러오기) — 저장에 실패하면 상태를 바꾸지 않고 throw */
+  replaceData: (categories: MyBellCategory[], links: MyBellLink[]) => void
+  /** 공유받은 카테고리·링크를 새 id로 뒤에 추가 — 저장에 실패하면 상태를 바꾸지 않고 throw */
+  appendData: (categories: MyBellCategory[], links: MyBellLink[]) => void
 }
 
 const STORAGE_KEY = "mybell-storage"
@@ -56,10 +60,14 @@ function load(): PersistedData {
   }
 }
 
+function write(userName: string, categories: MyBellCategory[], links: MyBellLink[]) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ userName, categories, links }))
+}
+
 /** 동기 저장 — 순수 데이터만 직렬화해 localStorage에 즉시 반영 */
 function save(userName: string, categories: MyBellCategory[], links: MyBellLink[]) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ userName, categories, links }))
+    write(userName, categories, links)
   } catch (e) {
     console.warn("[useMyBellStore] localStorage 저장 실패:", e)
   }
@@ -196,6 +204,29 @@ export const useMyBellStore = create<MyBellStore>()((set) => ({
       )
       save(s.userName, s.categories, links)
       return { links }
+    }),
+
+  replaceData: (categories, links) =>
+    set((s) => {
+      write(s.userName, categories, links)
+      return { categories, links }
+    }),
+
+  appendData: (newCategories, newLinks) =>
+    set((s) => {
+      const savedAt = Date.now()
+      const categories = [...s.categories]
+      const links = [...s.links]
+      for (const { id, name } of newCategories) {
+        const categoryId = uniqueId()
+        categories.push({ id: categoryId, name })
+        for (const link of newLinks) {
+          if (link.categoryId !== id) continue
+          links.push({ ...link, id: uniqueId(), categoryId, clickCount: 0, savedAt })
+        }
+      }
+      write(s.userName, categories, links)
+      return { categories, links }
     }),
 }))
 
