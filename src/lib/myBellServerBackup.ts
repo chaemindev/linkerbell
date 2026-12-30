@@ -95,15 +95,13 @@ export async function saveServerBackup(code: string, data: MyBellBackup) {
   // 나중에 불러올 수 없는 백업을 저장했다고 알리지 않도록 미리 확인한다.
   parseMyBellBackup(text)
 
-  const previousCode = getSavedBackupCode()
   const { id, key } = await deriveSecrets(code, BACKUP_SALT)
-  const previousId =
-    previousCode === null ? null : previousCode === code ? id : (await deriveSecrets(previousCode, BACKUP_SALT)).id
 
   const { data: status, error } = await supabase.rpc("save_mybell_backup", {
     p_id: id,
     p_data: await encrypt(key, text),
-    p_previous_id: previousId,
+    // 이 브라우저가 쓰던 코드일 때만 덮어쓴다. 다른 코드를 넘기면 서버가 그 저장본을 지우므로 넘기지 않는다.
+    p_previous_id: getSavedBackupCode() === code ? id : null,
   })
   if (status === "taken") {
     throw new BackupCodeTakenError()

@@ -170,11 +170,6 @@ function SaveForm({ onClose }: { onClose: () => void }) {
           <strong>보안을 위해 자동 발급된 코드를 사용하는 것을 권장해요.</strong> 직접 바꿀 수도 있지만
           1234, 생일, 사번처럼 짐작하기 쉬운 코드를 쓰면 다른 사람이 내 데이터를 보거나 바꿀 수 있어요.
         </p>
-        {savedCode && normalized !== savedCode && (
-          <p className="break-keep text-center text-xs text-slate-500">
-            저장하면 이전 코드 {savedCode}의 마이벨은 삭제되고 새 코드로만 불러올 수 있어요.
-          </p>
-        )}
         {error && <ErrorMessage>{error}</ErrorMessage>}
       </div>
       <DialogFooter className={footerClass}>
